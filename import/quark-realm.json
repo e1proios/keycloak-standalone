@@ -248,7 +248,22 @@
       } ],
       "iban-blacklist-service" : [ ],
       "security-admin-console" : [ ],
-      "invoice-scanner-service" : [ ],
+      "invoice-scanner-service" : [ {
+        "id" : "30d6cd87-2fea-46da-97bf-f3c502a5181b",
+        "name" : "reviewer",
+        "description" : "can access reviews endpoint",
+        "composite" : false,
+        "clientRole" : true,
+        "containerId" : "e96edc8a-ecef-4908-b078-2818c8e02816",
+        "attributes" : { }
+      }, {
+        "id" : "a6e8c77c-ac7b-41ee-a79f-76f2690c4b76",
+        "name" : "uma_protection",
+        "composite" : false,
+        "clientRole" : true,
+        "containerId" : "e96edc8a-ecef-4908-b078-2818c8e02816",
+        "attributes" : { }
+      } ],
       "admin-cli" : [ ],
       "account-console" : [ ],
       "broker" : [ {
@@ -381,9 +396,9 @@
   "users" : [ {
     "id" : "b7b96e96-1c22-4b61-8917-b18e266a5ce1",
     "username" : "adolf",
-    "firstName" : "Adolf",
-    "lastName" : "Gustav",
-    "email" : "adolf@ado.lf",
+    "firstName" : "Gustav",
+    "lastName" : "Adolf",
+    "email" : "adolf@the-great.post",
     "emailVerified" : true,
     "enabled" : true,
     "createdTimestamp" : 1755799240416,
@@ -399,6 +414,70 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "default-roles-quark" ],
+    "clientRoles" : {
+      "invoice-scanner-service" : [ "reviewer" ]
+    },
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b8981931-4c15-4a45-9924-f49076d3d42e",
+    "username" : "bogdan",
+    "firstName" : "Bogdan",
+    "lastName" : "The Brave",
+    "email" : "bogdan@the-brave.post",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1756383381555,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "d6aa1404-8dc9-4e65-9a13-7daba90282e0",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1756383475644,
+      "secretData" : "{\"value\":\"b9SE8kvVA4qgM8xJCkaQEN4ZZ4FJZGBqMDipzHxc0+Y=\",\"salt\":\"RSa7Snnqh0cDr4Dr7KV+Ow==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-quark" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "7b8f2db4-d3f6-4759-86eb-cc13c30cb90d",
+    "username" : "charlemagne",
+    "email" : "charlemagne@vivelafrance.fr",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1756383524283,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "17c526d4-28c0-457a-b7d7-b2d3a6f370d2",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1756383673594,
+      "secretData" : "{\"value\":\"Jt4/FOBMs3BuUtnc2Ye7CG0+v9raZtpRoPy+LSdo1d0=\",\"salt\":\"dPXs/0m0GyqvkBVO0ra3ZA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-quark" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "78a332d9-d100-4a2a-9eba-4dbe3c43cef3",
+    "username" : "service-account-invoice-scanner-service",
+    "emailVerified" : false,
+    "enabled" : true,
+    "createdTimestamp" : 1756381654267,
+    "totp" : false,
+    "serviceAccountClientId" : "invoice-scanner-service",
+    "credentials" : [ ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-quark" ],
+    "clientRoles" : {
+      "invoice-scanner-service" : [ "uma_protection" ]
+    },
     "notBefore" : 0,
     "groups" : [ ]
   } ],
@@ -603,7 +682,8 @@
     "standardFlowEnabled" : true,
     "implicitFlowEnabled" : false,
     "directAccessGrantsEnabled" : false,
-    "serviceAccountsEnabled" : false,
+    "serviceAccountsEnabled" : true,
+    "authorizationServicesEnabled" : true,
     "publicClient" : false,
     "frontchannelLogout" : true,
     "protocol" : "openid-connect",
@@ -622,8 +702,79 @@
     "authenticationFlowBindingOverrides" : { },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
-    "defaultClientScopes" : [ "web-origins", "acr", "profile", "roles", "basic", "email" ],
-    "optionalClientScopes" : [ "address", "phone", "organization", "offline_access", "microprofile-jwt" ]
+    "defaultClientScopes" : [ "service_account", "web-origins", "acr", "profile", "roles", "basic", "email" ],
+    "optionalClientScopes" : [ "address", "phone", "organization", "offline_access", "microprofile-jwt" ],
+    "authorizationSettings" : {
+      "allowRemoteResourceManagement" : true,
+      "policyEnforcementMode" : "PERMISSIVE",
+      "resources" : [ {
+        "name" : "users",
+        "ownerManagedAccess" : false,
+        "displayName" : "Users ctrl",
+        "attributes" : { },
+        "uris" : [ "/api/users/*" ],
+        "icon_uri" : ""
+      }, {
+        "name" : "reviews",
+        "ownerManagedAccess" : false,
+        "displayName" : "Game reviews",
+        "attributes" : { },
+        "uris" : [ "/api/reviews/*" ],
+        "icon_uri" : ""
+      } ],
+      "policies" : [ {
+        "name" : "Default Policy",
+        "description" : "A policy that grants access only for users within this realm",
+        "type" : "js",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "AFFIRMATIVE",
+        "config" : {
+          "code" : "// by default, grants any permission associated with this policy\n$evaluation.grant();\n"
+        }
+      }, {
+        "name" : "Reviewer policy",
+        "type" : "role",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "fetchRoles" : "false",
+          "roles" : "[{\"id\":\"invoice-scanner-service/reviewer\",\"required\":true}]"
+        }
+      }, {
+        "name" : "Default Permission",
+        "description" : "A permission that applies to the default resource type",
+        "type" : "resource",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "defaultResourceType" : "urn:invoice-scanner-service:resources:default",
+          "applyPolicies" : "[\"Default Policy\"]"
+        }
+      }, {
+        "name" : "User",
+        "description" : "",
+        "type" : "resource",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "defaultResourceType" : "",
+          "resources" : "[\"users\"]",
+          "applyPolicies" : "[\"Default Policy\"]"
+        }
+      }, {
+        "name" : "Reviews",
+        "description" : "",
+        "type" : "resource",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "resources" : "[\"reviews\"]",
+          "applyPolicies" : "[\"Reviewer policy\"]"
+        }
+      } ],
+      "scopes" : [ ],
+      "decisionStrategy" : "UNANIMOUS"
+    }
   }, {
     "id" : "a81c0bb4-33c0-4b1e-82a5-443b3bc7543b",
     "clientId" : "realm-management",
